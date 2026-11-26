@@ -7,7 +7,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Large dataset and zip files
+# Large zip and dataset files
 *.zip
 *.tar.gz
 data/plantvillage/
@@ -16,23 +16,25 @@ data/_tfds_cache/
 data/segmentation/images/
 data/segmentation/masks/
 
-# Trained model weights (large binary — retrain on server)
+# Trained model weights (large binary files)
 models/classifier/*.keras
 models/segmentation/*.keras
 
-# User uploads and reports
+# User uploads and generated reports
 uploads/
 reports/
 
-# Database
+# Database (auto-created on startup)
 database/leaftrack.db
 *.db
 
-# Log files
+# Log and output files
 *.log
 training_history.csv
+*_out.txt
+*_err.txt
 
-# OS / IDE
+# OS / IDE files
 .DS_Store
 Thumbs.db
 .vscode/
