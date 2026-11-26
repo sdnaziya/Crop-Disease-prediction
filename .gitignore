@@ -1,12 +1,56 @@
+# Virtual environment
 venv/
+env/
+.env
+
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
-*.log
-uploads/
-reports/
-*.db
+*.pyd
+*.pycache
+
+# Large model files (retrain on server)
 models/classifier/*.keras
 models/segmentation/*.keras
-data/
-_tfds_cache/
+
+# Large dataset (download separately)
+data/plantvillage/
+data/plantdoc/
+data/_tfds_cache/
+data/segmentation/images/
+data/segmentation/masks/
+
+# User uploads and generated reports
+uploads/
+reports/
+
+# Database (recreated automatically on startup)
+database/leaftrack.db
+
+# Logs and diagnostics
+*.log
+inspect_dataset.log
+diag.log
+live_test.log
+test_*.log
+debug_*.log
+startup_check.log
+inspect_full.log
+inspect_state.log
+syntax*.log
+training_history.csv
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# Temporary files
+*.tmp
+*.bak
