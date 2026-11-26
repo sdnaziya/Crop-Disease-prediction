@@ -1,51 +1,40 @@
-# ── Virtual environment ───────────────────────────────────────────
+# Virtual environment
 venv/
 env/
-.env
-.env.*
 
-# ── Python cache ──────────────────────────────────────────────────
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
-*.pyd
 
-# ── Large zip / dataset files ────────────────────────────────────
+# Large dataset and zip files
 *.zip
 *.tar.gz
-*.rar
-*.7z
-plantvillage-dataset.zip
-
-# ── Large dataset folders ─────────────────────────────────────────
 data/plantvillage/
 data/plantdoc/
 data/_tfds_cache/
 data/segmentation/images/
 data/segmentation/masks/
 
-# ── Trained model weights (large binary files) ───────────────────
+# Trained model weights (large binary — retrain on server)
 models/classifier/*.keras
 models/segmentation/*.keras
 
-# ── User uploads and generated reports ───────────────────────────
+# User uploads and reports
 uploads/
 reports/
 
-# ── Database file (auto-created on startup) ───────────────────────
+# Database
 database/leaftrack.db
 *.db
-*.sqlite
-*.sqlite3
 
-# ── Log files ─────────────────────────────────────────────────────
+# Log files
 *.log
 training_history.csv
 
-# ── OS / IDE files ────────────────────────────────────────────────
+# OS / IDE
 .DS_Store
 Thumbs.db
-desktop.ini
 .vscode/
 .idea/
 *.swp
