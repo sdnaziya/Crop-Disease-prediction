@@ -1,0 +1,2 @@
+C:\Users\AQSA\crop disease\LeafTrack-SG\check_before_push.py:1: SyntaxWarning: "\S" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\S"? A raw string is also an option.
+  """Check what will be pushed. Run: venv\Scripts\python.exe check_before_push.py"""

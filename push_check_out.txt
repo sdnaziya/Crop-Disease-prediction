@@ -1,0 +1,79 @@
+============================================================
+Pre-push check
+============================================================
+
+Git status:
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	check_before_push.py
+	push_check_err.txt
+	push_check_out.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+Remote:
+origin	https://github.com/sdnaziya/Leaftrack-sg.git (fetch)
+origin	https://github.com/sdnaziya/Leaftrack-sg.git (push)
+
+Last 5 commits:
+65bca2f Initial LeafTrack-SG Project Upload
+c8b456f Initial LeafTrack-SG Project Upload
+de7d48d Remove large files - code only
+a73f3c0 Remove large files, add gitignore
+5ef7f72 LeafTrack-SG complete project
+
+Files tracked by git that exist on disk:
+  Total tracked files: 84
+  Total size: 1.4 MB
+
+  No files >50 MB. Safe to push.
+
+Sample tracked files:
+  .gitignore
+  README.md
+  __init__.py
+  app.py
+  check_env.py
+  check_syntax.py
+  clean_and_check.py
+  config.py
+  data/segmentation/pseudo_mask_metadata.json
+  database/__init__.py
+  database/db.py
+  debug_train.py
+  debug_train2.py
+  debug_train3.py
+  diag.py
+  diagnose_model.py
+  diagnose_model2.py
+  download_and_train.py
+  download_full_dataset.py
+  get_full_dataset.py
+  git_push.py
+  inspect_dataset.py
+  inspect_full.py
+  inspect_state.py
+  install_deps.bat
+  live_test.py
+  models/classifier/class_names.json
+  models/classifier/confusion_matrix.png
+  models/classifier/eval_metrics.json
+  models/classifier/test_split.json
+  push_to_github.bat
+  requirements.txt
+  retrain.py
+  routes/__init__.py
+  routes/auth_routes.py
+  routes/history_routes.py
+  routes/prediction_routes.py
+  routes/progression_routes.py
+  services/__init__.py
+  services/explainability.py
+
+Files in .gitignore (excluded):
+  plantvillage-dataset.zip: .gitignore:11:*.zip	plantvillage-dataset.zip
+
+Log saved to: C:\Users\AQSA\crop disease\LeafTrack-SG\push_check.log
+
+If no large files found, run: push_to_github.bat
