@@ -1,0 +1,54 @@
+=======================================================
+LeafTrack-SG => https://github.com/sdnaziya/Crop-Disease-prediction
+=======================================================
+
+[1] Current remotes:
+$ git remote -v
+origin	https://github.com/sdnaziya/Leaftrack-sg.git (fetch)
+origin	https://github.com/sdnaziya/Leaftrack-sg.git (push)
+
+[2] Updating remote to new repo...
+$ git remote remove origin
+$ git remote add origin https://github.com/sdnaziya/Crop-Disease-prediction.git
+$ git remote -v
+origin	https://github.com/sdnaziya/Crop-Disease-prediction.git (fetch)
+origin	https://github.com/sdnaziya/Crop-Disease-prediction.git (push)
+
+[3] Staging requirements.txt and any other changes...
+$ git add requirements.txt
+warning: in the working copy of 'requirements.txt', LF will be replaced by CRLF the next time Git touches it
+$ git add .gitignore
+$ git add -A
+warning: in the working copy of 'push_new_repo.py', LF will be replaced by CRLF the next time Git touches it
+$ git status --short
+A  check_before_push.py
+A  do_push.py
+A  do_push_err.txt
+A  do_push_out.txt
+A  push_check_err.txt
+A  push_check_out.txt
+A  push_new_repo.py
+AM push_new_repo_err.txt
+AM push_new_repo_out.txt
+$ git commit -m "LeafTrack-SG - Crop Disease Prediction System"
+[main ab4e519] LeafTrack-SG - Crop Disease Prediction System
+ 9 files changed, 268 insertions(+)
+ create mode 100644 check_before_push.py
+ create mode 100644 do_push.py
+ create mode 100644 do_push_err.txt
+ create mode 100644 do_push_out.txt
+ create mode 100644 push_check_err.txt
+ create mode 100644 push_check_out.txt
+ create mode 100644 push_new_repo.py
+ create mode 100644 push_new_repo_err.txt
+ create mode 100644 push_new_repo_out.txt
+
+[4] Commits to push:
+$ git log --oneline -5
+ab4e519 LeafTrack-SG - Crop Disease Prediction System
+65bca2f Initial LeafTrack-SG Project Upload
+c8b456f Initial LeafTrack-SG Project Upload
+de7d48d Remove large files - code only
+a73f3c0 Remove large files, add gitignore
+
+[5] Pushing to Crop-Disease-prediction...
