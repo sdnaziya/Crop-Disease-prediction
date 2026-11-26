@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disease Library – LeafTrack-SG</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="page-library">
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="brand-name">LeafTrack<span class="brand-accent">-SG</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/diagnosis" class="nav-link">Diagnosis</a></li>
+      <li><a href="/dashboard" class="nav-link">Analytics</a></li>
+      <li><a href="/disease-library" class="nav-link active">Disease Library</a></li>
+      <li><a href="/report" class="nav-link">Report</a></li>
+      <li><a href="/progression" class="nav-link">Track Plants</a></li>
+    </ul>
+    <a href="/diagnosis" class="btn btn-primary nav-cta">Start Diagnosis</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <span class="page-tag"><i class="fa-solid fa-book-open"></i> Reference Library</span>
+      <h1 class="page-title">Disease Library</h1>
+      <p class="page-desc">Comprehensive reference for all crop diseases covered by LeafTrack-SG.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH & FILTER -->
+<div class="library-controls">
+  <div class="container">
+    <div class="library-controls-inner">
+      <div class="search-wrap">
+        <i class="fa-solid fa-search search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" 
+               placeholder="Search diseases, crops, symptoms..." />
+      </div>
+      <div class="filter-group" id="cropFilterGroup">
+        <button class="filter-btn active" data-crop="all">All Crops</button>
+        <!-- Crop filter buttons injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY CONTENT -->
+<main class="library-main">
+  <div class="container">
+    <div class="library-stats" id="libraryStats">
+      <span id="diseaseCount">Loading...</span>
+    </div>
+    <div class="disease-grid" id="diseaseGrid">
+      <div class="loading-cards">
+        <div class="loading-card-skeleton"></div>
+        <div class="loading-card-skeleton"></div>
+        <div class="loading-card-skeleton"></div>
+        <div class="loading-card-skeleton"></div>
+        <div class="loading-card-skeleton"></div>
+        <div class="loading-card-skeleton"></div>
+      </div>
+    </div>
+    <div id="noLibraryResults" style="display:none; text-align:center; padding:3rem;">
+      <i class="fa-solid fa-magnifying-glass" style="font-size:2.5rem; color:var(--sage); margin-bottom:1rem;"></i>
+      <h3>No matching diseases found</h3>
+      <p>Try a different search term or crop filter.</p>
+    </div>
+  </div>
+</main>
+
+<!-- DISEASE DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <span class="modal-crop-tag" id="modalCropTag"></span>
+        <h2 class="modal-disease-name" id="modalDiseaseName"></h2>
+      </div>
+      <button class="modal-close" id="modalClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h4><i class="fa-solid fa-eye"></i> Symptoms</h4>
+        <p id="modalSymptoms"></p>
+      </div>
+      <div class="modal-section">
+        <h4><i class="fa-solid fa-circle-info"></i> Description</h4>
+        <p id="modalDescription"></p>
+      </div>
+      <div class="modal-section">
+        <h4><i class="fa-solid fa-shield"></i> Prevention</h4>
+        <p id="modalPrevention"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="/diagnosis" class="btn btn-primary">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        Diagnose a Leaf
+      </a>
+      <button class="btn btn-outline" id="modalCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/library.js"></script>
+</body>
+</html>

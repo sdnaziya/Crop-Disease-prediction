@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+uploads/
+reports/
+*.db
+models/classifier/*.keras
+models/segmentation/*.keras
+data/
+_tfds_cache/

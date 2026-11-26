@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis Results – LeafTrack-SG</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="page-results">
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="brand-name">LeafTrack<span class="brand-accent">-SG</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/diagnosis" class="nav-link">Diagnosis</a></li>
+      <li><a href="/dashboard" class="nav-link">Analytics</a></li>
+      <li><a href="/disease-library" class="nav-link">Disease Library</a></li>
+      <li><a href="/report" class="nav-link">Report</a></li>
+      <li><a href="/progression" class="nav-link">Track Plants</a></li>
+    </ul>
+    <a href="/diagnosis" class="btn btn-primary nav-cta">New Diagnosis</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header results-header">
+  <div class="container">
+    <div class="results-header-content">
+      <div class="results-status-badge" id="resultsBadge">
+        <i class="fa-solid fa-spinner fa-spin"></i> Loading Results...
+      </div>
+      <h1 class="page-title" id="resultsTitle">Analysis Results</h1>
+      <div class="results-meta" id="resultsMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NO RESULTS STATE -->
+<div id="noResults" style="display:none">
+  <div class="container" style="padding: 4rem 0; text-align:center;">
+    <div class="empty-state">
+      <i class="fa-solid fa-leaf" style="font-size:4rem; color:var(--sage)"></i>
+      <h2>No Results to Display</h2>
+      <p>Please upload a leaf image on the Diagnosis page first.</p>
+      <a href="/diagnosis" class="btn btn-primary">Go to Diagnosis Studio</a>
+    </div>
+  </div>
+</div>
+
+<!-- UNCERTAINTY BANNER (shown only when model is uncertain OR quality warning) -->
+<div id="uncertaintyBanner" style="display:none" class="uncertainty-banner">
+  <div class="container">
+    <div class="uncertainty-inner">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div>
+        <strong id="uncertaintyTitle">Low Confidence Result</strong>
+        <p id="uncertaintyMsg"></p>
+      </div>
+      <span id="uncertaintyPct" class="uncertainty-pct"></span>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITY WARNING BANNER -->
+<div id="qualityBanner" style="display:none" class="uncertainty-banner" style="background:rgba(21,61,43,.06); border-bottom-color:rgba(21,61,43,.2)">
+  <div class="container">
+    <div class="uncertainty-inner" style="color:#153D2B">
+      <i class="fa-solid fa-camera"></i>
+      <div>
+        <strong>Image Quality Notice</strong>
+        <p id="qualityMsg"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS CONTENT -->
+<main class="results-main" id="resultsContent" style="display:none">
+  <div class="container">
+
+    <!-- TOP ROW: Images -->
+    <section class="results-section">
+      <h2 class="results-section-title"><i class="fa-solid fa-images"></i> Diagnostic Imagery</h2>
+      <div class="imagery-grid">
+        <div class="image-panel">
+          <div class="image-panel-header">Original Image</div>
+          <div class="image-panel-body">
+            <img id="origImage" src="" alt="Original leaf" />
+          </div>
+        </div>
+        <div class="image-panel">
+          <div class="image-panel-header">Infection Overlay</div>
+          <div class="image-panel-body">
+            <img id="overlayImage" src="" alt="Infection overlay" />
+          </div>
+          <div class="image-panel-footer">
+            <span class="legend-dot red"></span> Infected regions
+          </div>
+        </div>
+        <div class="image-panel">
+          <div class="image-panel-header">Grad-CAM Heatmap</div>
+          <div class="image-panel-body">
+            <img id="gradcamImage" src="" alt="Grad-CAM" />
+          </div>
+          <div class="image-panel-footer">
+            <span class="legend-dot hot"></span> High AI attention regions
+          </div>
+        </div>
+        <div class="image-panel">
+          <div class="image-panel-header">Segmentation Mask</div>
+          <div class="image-panel-body mask-bg">
+            <img id="maskImage" src="" alt="Segmentation mask" />
+          </div>
+          <div class="image-panel-footer">
+            <span class="legend-dot white"></span> Infected pixel mask
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNOSIS SUMMARY -->
+    <section class="results-section">
+      <h2 class="results-section-title"><i class="fa-solid fa-stethoscope"></i> Diagnosis Summary</h2>
+      <div class="summary-grid">
+
+        <div class="summary-card main-diagnosis">
+          <div class="diagnosis-status" id="diagnosisStatus">
+            <div class="status-icon" id="statusIcon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <div class="status-info">
+              <div class="status-label" id="statusLabel">Analysing...</div>
+              <div class="crop-name" id="cropName">—</div>
+            </div>
+          </div>
+          <div class="disease-detail">
+            <div class="leaf-plant-row" id="leafPlantRow" style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--gray-500);">
+              <span id="leafNameDisplay" style="font-weight:600; color:var(--forest); font-size:1rem;"></span>
+              <span id="plantNameDisplay" style="margin-left:0.5rem;"></span>
+            </div>
+            <div class="disease-name-large" id="diseaseName">—</div>
+            <div class="confidence-display">
+              <span class="conf-label">Confidence</span>
+              <div class="conf-bar-wrap">
+                <div class="conf-bar" id="confBar" style="width:0%"></div>
+              </div>
+              <span class="conf-value" id="confValue">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-card severity-card">
+          <h3><i class="fa-solid fa-gauge"></i> Severity Assessment</h3>
+          <div class="severity-meter-wrap">
+            <div class="severity-arc" id="severityArc">
+              <div class="severity-value" id="severityPct">0%</div>
+              <div class="severity-label-arc">Infected Area</div>
+            </div>
+          </div>
+          <div class="severity-badge-large" id="severityBadge">—</div>
+          <p class="severity-desc" id="severityDesc">—</p>
+          <p class="severity-disclaimer" id="severityDisclaimer"></p>
+        </div>
+
+        <div class="summary-card top5-card">
+          <h3><i class="fa-solid fa-list-ol"></i> Top Predictions</h3>
+          <div class="top5-list" id="top5List"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DISEASE INFO -->
+    <section class="results-section">
+      <h2 class="results-section-title"><i class="fa-solid fa-book-medical"></i> Disease Information</h2>
+      <div class="disease-info-grid">
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="fa-solid fa-eye"></i> Symptoms
+          </div>
+          <p class="info-card-body" id="symptomsText">—</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-header">
+            <i class="fa-solid fa-circle-info"></i> About This Disease
+          </div>
+          <p class="info-card-body" id="descriptionText">—</p>
+        </div>
+      </div>
+
+      <!-- Supported crops notice -->
+      <div id="supportedCropsNotice" style="display:none; margin-top:1rem; padding:0.75rem 1rem;
+           background:rgba(21,61,43,.05); border-radius:8px; font-size:0.85rem; color:var(--gray-700)">
+        <i class="fa-solid fa-circle-info" style="color:var(--forest); margin-right:6px"></i>
+        <span id="supportedCropsText"></span>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section class="results-section">
+      <h2 class="results-section-title"><i class="fa-solid fa-lightbulb"></i> Recommendations</h2>
+      <div class="recs-grid">
+        <div class="rec-card urgent" id="immediateActionsCard">
+          <div class="rec-card-header">
+            <i class="fa-solid fa-bolt"></i> Immediate Actions
+          </div>
+          <ul class="rec-list" id="immediateActionsList"></ul>
+        </div>
+        <div class="rec-card">
+          <div class="rec-card-header">
+            <i class="fa-solid fa-shield"></i> Prevention & Long-Term Management
+          </div>
+          <ul class="rec-list" id="preventionList"></ul>
+        </div>
+        <div class="rec-card" id="organicCard" style="display:none">
+          <div class="rec-card-header">
+            <i class="fa-solid fa-leaf"></i> Organic &amp; Biological Options
+          </div>
+          <p class="rec-text" id="organicText"></p>
+        </div>
+        <div class="rec-card" id="avoidCard" style="display:none">
+          <div class="rec-card-header" style="color:#C62828">
+            <i class="fa-solid fa-ban"></i> What to Avoid
+          </div>
+          <ul class="rec-list" id="avoidList"></ul>
+        </div>
+        <div class="rec-card" id="tipsCard" style="display:none">
+          <div class="rec-card-header">
+            <i class="fa-solid fa-circle-info"></i> Agronomist Tips
+          </div>
+          <ul class="rec-list" id="tipsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEVERITY-BASED ACTIONS -->
+    <section class="results-section" id="severityActionsSection" style="display:none">
+      <h2 class="results-section-title">
+        <i class="fa-solid fa-gauge-high"></i>
+        Actions for <span id="severityActionsLabel">This</span> Severity Level
+      </h2>
+      <div class="rec-card urgent">
+        <div class="rec-card-header"><i class="fa-solid fa-list-check"></i> Severity-Specific Steps</div>
+        <ul class="rec-list" id="severityActionsList"></ul>
+      </div>
+    </section>
+
+    <!-- FIELD MANAGEMENT -->
+    <section class="results-section" id="fieldMgmtSection" style="display:none">
+      <h2 class="results-section-title"><i class="fa-solid fa-tractor"></i> Field Management</h2>
+      <div class="field-mgmt-grid">
+        <div class="field-card" id="fm_watering">
+          <div class="field-card-icon"><i class="fa-solid fa-droplet"></i></div>
+          <div>
+            <div class="field-card-title">Watering</div>
+            <p class="field-card-body" id="fm_watering_text"></p>
+          </div>
+        </div>
+        <div class="field-card" id="fm_soil">
+          <div class="field-card-icon"><i class="fa-solid fa-mound"></i></div>
+          <div>
+            <div class="field-card-title">Soil Management</div>
+            <p class="field-card-body" id="fm_soil_text"></p>
+          </div>
+        </div>
+        <div class="field-card" id="fm_fert">
+          <div class="field-card-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <div class="field-card-title">Fertilization</div>
+            <p class="field-card-body" id="fm_fert_text"></p>
+          </div>
+        </div>
+        <div class="field-card" id="fm_hygiene">
+          <div class="field-card-icon"><i class="fa-solid fa-broom"></i></div>
+          <div>
+            <div class="field-card-title">Field Hygiene</div>
+            <p class="field-card-body" id="fm_hygiene_text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNGICIDE GUIDE -->
+    <section class="results-section" id="fungicideSection" style="display:none">
+      <h2 class="results-section-title"><i class="fa-solid fa-spray-can-sparkles"></i> Fungicide / Treatment Guide</h2>
+      <div class="fungicide-note" id="fungicideNote"></div>
+      <div class="fungicide-table-wrap" id="fungicideTableWrap" style="display:none">
+        <table class="fungicide-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Type</th>
+              <th>Application Timing</th>
+            </tr>
+          </thead>
+          <tbody id="fungicideTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROTECT HEALTHY PLANTS -->
+    <section class="results-section" id="protectHealthySection" style="display:none">
+      <h2 class="results-section-title"><i class="fa-solid fa-heart-circle-check"></i> Protect Healthy Plants</h2>
+      <div class="rec-card">
+        <div class="rec-card-header"><i class="fa-solid fa-shield-halved"></i> Preventing Spread to Uninfected Plants</div>
+        <ul class="rec-list" id="protectHealthyList"></ul>
+      </div>
+    </section>
+
+    <!-- FARMER ADVISORY -->
+    <section class="results-section" id="farmerAdvisorySection" style="display:none">
+      <h2 class="results-section-title"><i class="fa-solid fa-person-chalkboard"></i> Farmer Advisory</h2>
+      <div class="farmer-advisory-card">
+        <div class="fa-icon-wrap"><i class="fa-solid fa-bullhorn"></i></div>
+        <p id="farmerAdvisoryText"></p>
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="results-section results-actions">
+      <a href="/diagnosis" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> New Diagnosis
+      </a>
+      <button class="btn btn-primary" id="downloadReportBtn">
+        <i class="fa-solid fa-file-pdf"></i> Download Report (PDF)
+      </button>
+      <button class="btn btn-outline" id="trackPlantBtn" style="display:none">
+        <i class="fa-solid fa-chart-line"></i> Track This Plant
+      </button>
+      <a href="/dashboard" class="btn btn-outline">
+        <i class="fa-solid fa-chart-pie"></i> View Analytics
+      </a>
+    </section>
+
+    <!-- TRACK PLANT MODAL -->
+    <div id="trackModal" class="track-modal-overlay" style="display:none">
+      <div class="track-modal-card">
+        <div class="track-modal-header">
+          <h3><i class="fa-solid fa-seedling"></i> Start or Continue Monitoring</h3>
+          <button class="modal-close" id="trackModalClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="track-modal-body">
+          <p>Link this diagnosis to a monitoring session to track disease progression over time.</p>
+
+          <div class="track-form-group">
+            <label>Plant / Location Label</label>
+            <input type="text" id="plantLabel" placeholder="e.g. Tomato Plant A – Greenhouse Row 3"
+                   class="track-input" />
+          </div>
+          <div class="track-form-group">
+            <label>Add to existing session</label>
+            <select id="existingSession" class="track-input">
+              <option value="">— Create new session —</option>
+            </select>
+          </div>
+          <div class="track-form-group">
+            <label>Notes (optional)</label>
+            <textarea id="trackNotes" class="track-input" rows="2"
+                      placeholder="e.g. Applied copper fungicide on 10 Nov"></textarea>
+          </div>
+        </div>
+        <div class="track-modal-footer">
+          <button class="btn btn-primary" id="confirmTrackBtn">
+            <i class="fa-solid fa-link"></i> Link to Session
+          </button>
+          <button class="btn btn-outline" id="trackModalCancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/results.js"></script>
+<script src="/static/js/progression.js"></script>
+</body>
+</html>

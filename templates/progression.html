@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Health Tracker – LeafTrack-SG</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/progression.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="page-progression">
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="brand-name">LeafTrack<span class="brand-accent">-SG</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/diagnosis" class="nav-link">Diagnosis</a></li>
+      <li><a href="/dashboard" class="nav-link">Analytics</a></li>
+      <li><a href="/disease-library" class="nav-link">Disease Library</a></li>
+      <li><a href="/report" class="nav-link">Report</a></li>
+      <li><a href="/progression" class="nav-link active">Track Plants</a></li>
+    </ul>
+    <a href="/diagnosis" class="btn btn-primary nav-cta">New Diagnosis</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <span class="page-tag"><i class="fa-solid fa-chart-line"></i> Progression Monitoring</span>
+      <h1 class="page-title">Plant Health Tracker</h1>
+      <p class="page-desc">
+        Monitor disease progression over time by linking multiple diagnoses of the same plant.
+        All trend data is derived from actual AI analysis results.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="progression-disclaimer">
+  <div class="container">
+    <div class="disclaimer-inner">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>
+        <strong>How this works:</strong> Upload multiple leaf images of the same plant on different dates.
+        Link each diagnosis to a monitoring session below. The system then compares actual AI-measured
+        infection percentages to show whether the disease is improving, worsening, or stable.
+        <em>No future forecasting is applied — all data is from real model outputs.</em>
+      </span>
+    </div>
+  </div>
+</div>
+
+<main class="progression-main">
+  <div class="container">
+
+    <!-- TWO-COLUMN LAYOUT: session list + detail -->
+    <div class="progression-layout">
+
+      <!-- LEFT: Session List -->
+      <div class="session-list-panel">
+        <div class="panel-card">
+          <div class="panel-header" style="display:flex; align-items:center; justify-content:space-between">
+            <h2 style="font-size:1rem; font-family:var(--font-sans); font-weight:600; color:var(--forest); display:flex; align-items:center; gap:0.5rem">
+              <i class="fa-solid fa-seedling"></i> Monitoring Sessions
+            </h2>
+            <button class="btn btn-primary btn-sm" id="newSessionBtn">
+              <i class="fa-solid fa-plus"></i> New
+            </button>
+          </div>
+          <div class="panel-body" style="padding:0">
+            <div id="sessionList">
+              <div class="session-list-empty" id="sessionListEmpty" style="display:none">
+                <i class="fa-solid fa-seedling"></i>
+                <p>No monitoring sessions yet.</p>
+                <p>Diagnose a leaf, then click "Track This Plant" on the results page.</p>
+              </div>
+              <div id="sessionListItems"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Session Detail -->
+      <div class="session-detail-panel" id="sessionDetailPanel">
+
+        <!-- Empty state -->
+        <div class="detail-empty" id="detailEmpty">
+          <div class="detail-empty-inner">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Select a session to view progression</h3>
+            <p>Choose a monitoring session from the left, or create a new one to start tracking a plant.</p>
+            <a href="/diagnosis" class="btn btn-primary">
+              <i class="fa-solid fa-camera"></i> Diagnose a Leaf First
+            </a>
+          </div>
+        </div>
+
+        <!-- Session detail content -->
+        <div id="detailContent" style="display:none">
+
+          <!-- Session header -->
+          <div class="detail-header">
+            <div class="detail-header-left">
+              <h2 id="detailPlantLabel" class="detail-plant-label">—</h2>
+              <div id="detailCropDisease" class="detail-meta"></div>
+            </div>
+            <div class="detail-header-right">
+              <div class="trend-badge" id="trendBadge">
+                <i id="trendIcon" class="fa-solid fa-minus"></i>
+                <span id="trendLabel">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert banners -->
+          <div id="alertsContainer"></div>
+
+          <!-- Summary card -->
+          <div class="detail-summary-card">
+            <p id="progressionSummary"></p>
+          </div>
+
+          <!-- Stats row -->
+          <div class="detail-stats-row">
+            <div class="detail-stat">
+              <div class="detail-stat-value" id="dsScanCount">—</div>
+              <div class="detail-stat-label">Total Scans</div>
+            </div>
+            <div class="detail-stat">
+              <div class="detail-stat-value" id="dsFirstPct">—</div>
+              <div class="detail-stat-label">First Scan</div>
+            </div>
+            <div class="detail-stat">
+              <div class="detail-stat-value" id="dsLatestPct">—</div>
+              <div class="detail-stat-label">Latest Scan</div>
+            </div>
+            <div class="detail-stat">
+              <div class="detail-stat-value" id="dsOverallChange">—</div>
+              <div class="detail-stat-label">Overall Change</div>
+            </div>
+            <div class="detail-stat">
+              <div class="detail-stat-value" id="dsAvgChange">—</div>
+              <div class="detail-stat-label">Avg / Scan</div>
+            </div>
+          </div>
+
+          <!-- Severity trend chart -->
+          <div class="detail-chart-card">
+            <div class="detail-chart-header">
+              <h3><i class="fa-solid fa-chart-area"></i> Infection Area Over Time (%)</h3>
+              <span class="chart-note">Source: AI segmentation analysis — real measured values only</span>
+            </div>
+            <div class="detail-chart-body">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Scan timeline -->
+          <div class="detail-timeline-card">
+            <div class="detail-chart-header">
+              <h3><i class="fa-solid fa-timeline"></i> Scan Timeline</h3>
+            </div>
+            <div id="scanTimeline" class="scan-timeline"></div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="detail-actions">
+            <a href="/diagnosis" class="btn btn-primary">
+              <i class="fa-solid fa-camera"></i> Add New Scan
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- NEW SESSION MODAL -->
+<div class="track-modal-overlay" id="newSessionModal" style="display:none">
+  <div class="track-modal-card">
+    <div class="track-modal-header">
+      <h3><i class="fa-solid fa-seedling"></i> Create Monitoring Session</h3>
+      <button class="modal-close" id="newSessionModalClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="track-modal-body">
+      <div class="track-form-group">
+        <label>Plant / Location Label *</label>
+        <input type="text" id="newPlantLabel" class="track-input"
+               placeholder="e.g. Tomato Plant B – Field 2, Row 4" />
+      </div>
+      <div class="track-form-group">
+        <label>Crop Name *</label>
+        <input type="text" id="newCropName" class="track-input"
+               placeholder="e.g. Tomato" />
+      </div>
+      <div class="track-form-group">
+        <label>Disease (if known)</label>
+        <input type="text" id="newDiseaseName" class="track-input"
+               placeholder="e.g. Early Blight" />
+      </div>
+      <div class="track-form-group">
+        <label>Notes</label>
+        <textarea id="newNotes" class="track-input" rows="2"
+                  placeholder="e.g. Applied copper fungicide on 10 Nov"></textarea>
+      </div>
+    </div>
+    <div class="track-modal-footer">
+      <button class="btn btn-primary" id="createSessionBtn">
+        <i class="fa-solid fa-plus"></i> Create Session
+      </button>
+      <button class="btn btn-outline" id="newSessionModalCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/progression.js"></script>
+</body>
+</html>

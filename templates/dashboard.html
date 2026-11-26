@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Dashboard – LeafTrack-SG</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="page-dashboard">
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="brand-name">LeafTrack<span class="brand-accent">-SG</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/diagnosis" class="nav-link">Diagnosis</a></li>
+      <li><a href="/dashboard" class="nav-link active">Analytics</a></li>
+      <li><a href="/disease-library" class="nav-link">Disease Library</a></li>
+      <li><a href="/report" class="nav-link">Report</a></li>
+      <li><a href="/progression" class="nav-link">Track Plants</a></li>
+    </ul>
+    <a href="/diagnosis" class="btn btn-primary nav-cta">New Diagnosis</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <span class="page-tag"><i class="fa-solid fa-chart-pie"></i> Analytics Dashboard</span>
+      <h1 class="page-title">Prediction Analytics</h1>
+      <p class="page-desc">Aggregate statistics and trends from all predictions.</p>
+    </div>
+  </div>
+</div>
+
+<main class="dashboard-main">
+  <div class="container">
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card-icon green"><i class="fa-solid fa-vials"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-value" id="totalPreds">—</div>
+          <div class="stat-card-label">Total Predictions</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon sage"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-value" id="healthyCount">—</div>
+          <div class="stat-card-label">Healthy Leaves</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon red"><i class="fa-solid fa-virus"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-value" id="diseasedCount">—</div>
+          <div class="stat-card-label">Diseased Leaves</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon olive"><i class="fa-solid fa-gauge"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-value" id="diseaseRate">—</div>
+          <div class="stat-card-label">Disease Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3><i class="fa-solid fa-chart-pie"></i> Health Distribution</h3>
+        </div>
+        <div class="chart-card-body">
+          <canvas id="healthChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card chart-card-wide">
+        <div class="chart-card-header">
+          <h3><i class="fa-solid fa-chart-bar"></i> Top Diseases Detected</h3>
+        </div>
+        <div class="chart-card-body">
+          <canvas id="diseaseChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3><i class="fa-solid fa-chart-donut"></i> Severity Distribution</h3>
+        </div>
+        <div class="chart-card-body">
+          <canvas id="severityChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY TABLE -->
+    <div class="history-card">
+      <div class="history-card-header">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Predictions</h3>
+        <a href="/diagnosis" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-plus"></i> New
+        </a>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Leaf / Plant</th>
+              <th>Disease</th>
+              <th>Confidence</th>
+              <th>Severity</th>
+              <th>Infection %</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr><td colspan="8" class="table-loading">Loading history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MONITORING SESSIONS PANEL -->
+    <div class="monitoring-panel" id="monitoringPanel">
+      <div class="history-card-header">
+        <h3><i class="fa-solid fa-chart-line"></i> Active Monitoring Sessions</h3>
+        <a href="/progression" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-eye"></i> View All
+        </a>
+      </div>
+      <div id="sessionsGrid" class="sessions-grid">
+        <div class="table-loading" style="padding:1.5rem; text-align:center; color:var(--gray-500)">
+          Loading sessions...
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyDashboard" style="display:none; text-align:center; padding:4rem 0;">
+      <div class="empty-state">
+        <i class="fa-solid fa-chart-line" style="font-size:3rem; color:var(--sage); margin-bottom:1rem;"></i>
+        <h3>No predictions yet</h3>
+        <p>Start diagnosing leaves to see analytics here.</p>
+        <a href="/diagnosis" class="btn btn-primary">Go to Diagnosis Studio</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/progression.js"></script>
+</body>
+</html>

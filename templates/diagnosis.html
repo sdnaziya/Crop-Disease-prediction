@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnosis Studio – LeafTrack-SG</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="page-diagnosis">
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="brand-name">LeafTrack<span class="brand-accent">-SG</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/diagnosis" class="nav-link active">Diagnosis</a></li>
+      <li><a href="/dashboard" class="nav-link">Analytics</a></li>
+      <li><a href="/disease-library" class="nav-link">Disease Library</a></li>
+    </ul>
+    <a href="/diagnosis" class="btn btn-primary nav-cta">Start Diagnosis</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <span class="page-tag"><i class="fa-solid fa-flask-vial"></i> AI Diagnosis Studio</span>
+      <h1 class="page-title">Upload & Analyse</h1>
+      <p class="page-desc">Upload a clear photograph of a crop leaf to receive an AI-powered disease assessment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="diagnosis-main">
+  <div class="container">
+    <div class="diagnosis-grid">
+
+      <!-- UPLOAD PANEL -->
+      <div class="upload-panel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Leaf Image</h2>
+          </div>
+          <div class="panel-body">
+
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+              <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden />
+              <div class="drop-zone-idle" id="dropIdle">
+                <div class="drop-icon-wrap">
+                  <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                </div>
+                <p class="drop-title">Drag & Drop your leaf image here</p>
+                <p class="drop-subtitle">or</p>
+                <button class="btn btn-outline" id="browseBtn">
+                  <i class="fa-solid fa-folder-open"></i> Browse Files
+                </button>
+                <p class="drop-hint">Supports: JPG, PNG, WebP, BMP &nbsp;|&nbsp; Max 10 MB</p>
+              </div>
+
+              <!-- Preview -->
+              <div class="drop-zone-preview" id="dropPreview" style="display:none">
+                <img id="previewImg" src="" alt="Leaf preview" />
+                <div class="preview-actions">
+                  <div class="image-info" id="imageInfo"></div>
+                  <button class="btn btn-ghost" id="removeBtn">
+                    <i class="fa-solid fa-xmark"></i> Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Validation message -->
+            <div class="validation-msg" id="validationMsg" style="display:none"></div>
+
+            <!-- Analyse button -->
+            <button class="btn btn-primary btn-block btn-analyse" id="analyseBtn" disabled>
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+              Analyse Leaf
+            </button>
+          </div>
+        </div>
+
+        <!-- Tips Card -->
+        <div class="tips-card">
+          <h3><i class="fa-solid fa-circle-info"></i> Photography Tips</h3>
+          <ul class="tips-list">
+            <li><i class="fa-solid fa-check"></i> Use natural daylight — avoid harsh shadows</li>
+            <li><i class="fa-solid fa-check"></i> Fill the frame with a single leaf</li>
+            <li><i class="fa-solid fa-check"></i> Ensure the entire leaf is in focus</li>
+            <li><i class="fa-solid fa-check"></i> Use a neutral or white background</li>
+            <li><i class="fa-solid fa-check"></i> Capture both symptom areas and healthy areas</li>
+            <li><i class="fa-solid fa-xmark text-muted"></i> Avoid blurry or heavily compressed images</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LOADING / STATUS PANEL -->
+      <div class="status-panel" id="statusPanel">
+        <div class="panel-card status-idle-card">
+          <div class="status-idle">
+            <div class="status-idle-icon">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3>Ready to Analyse</h3>
+            <p>Upload a leaf image on the left to begin the AI diagnosis.</p>
+            <div class="pipeline-steps">
+              <div class="pipeline-step">
+                <div class="pipeline-dot"></div>
+                <span>Disease Classification</span>
+              </div>
+              <div class="pipeline-line"></div>
+              <div class="pipeline-step">
+                <div class="pipeline-dot"></div>
+                <span>Infection Segmentation</span>
+              </div>
+              <div class="pipeline-line"></div>
+              <div class="pipeline-step">
+                <div class="pipeline-dot"></div>
+                <span>Severity Assessment</span>
+              </div>
+              <div class="pipeline-line"></div>
+              <div class="pipeline-step">
+                <div class="pipeline-dot"></div>
+                <span>Grad-CAM Explanation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading state (hidden initially) -->
+        <div class="panel-card loading-card" id="loadingCard" style="display:none">
+          <div class="loading-animation">
+            <div class="leaf-spinner">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3 class="loading-title">Analysing Leaf...</h3>
+            <div class="loading-steps">
+              <div class="loading-step active" id="lstep1">
+                <div class="lstep-dot"></div>
+                <span>Preprocessing image</span>
+              </div>
+              <div class="loading-step" id="lstep2">
+                <div class="lstep-dot"></div>
+                <span>Running disease classifier</span>
+              </div>
+              <div class="loading-step" id="lstep3">
+                <div class="lstep-dot"></div>
+                <span>Segmenting infected regions</span>
+              </div>
+              <div class="loading-step" id="lstep4">
+                <div class="lstep-dot"></div>
+                <span>Generating Grad-CAM heatmap</span>
+              </div>
+              <div class="loading-step" id="lstep5">
+                <div class="lstep-dot"></div>
+                <span>Assembling diagnosis report</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- MODEL STATUS WARNING -->
+<div class="model-warning" id="modelWarning" style="display:none">
+  <div class="container">
+    <div class="warning-banner">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div>
+        <strong>AI Models Not Trained</strong>
+        <p id="modelWarningMsg">The classifier model has not been trained yet. Please follow the setup instructions in README.md.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/diagnosis.js"></script>
+</body>
+</html>

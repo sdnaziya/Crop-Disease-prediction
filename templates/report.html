@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Disease Assessment – LeafTrack-SG</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/report.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="page-report">
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="brand-name">LeafTrack<span class="brand-accent">-SG</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/diagnosis" class="nav-link">Diagnosis</a></li>
+      <li><a href="/dashboard" class="nav-link">Analytics</a></li>
+      <li><a href="/disease-library" class="nav-link">Disease Library</a></li>
+      <li><a href="/report" class="nav-link active">Report</a></li>
+      <li><a href="/progression" class="nav-link">Track Plants</a></li>
+    </ul>
+    <a href="/diagnosis" class="btn btn-primary nav-cta">New Diagnosis</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <span class="page-tag"><i class="fa-solid fa-file-medical"></i> Crop Disease Assessment</span>
+      <h1 class="page-title">Generate Assessment Report</h1>
+      <p class="page-desc">Complete the form below and generate a professional PDF report with AI disease detection results, severity assessment, and treatment recommendations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="report-main">
+  <div class="container">
+    <div class="report-layout">
+
+      <!-- LEFT: Form -->
+      <div class="report-form-panel">
+
+        <!-- Progress Indicator -->
+        <div class="progress-bar-wrap">
+          <div class="progress-step active" data-step="1">
+            <div class="step-circle active">1</div>
+            <span class="step-label">Location</span>
+          </div>
+          <div class="progress-line" id="line1"></div>
+          <div class="progress-step" data-step="2">
+            <div class="step-circle">2</div>
+            <span class="step-label">Farm Details</span>
+          </div>
+          <div class="progress-line" id="line2"></div>
+          <div class="progress-step" data-step="3">
+            <div class="step-circle">3</div>
+            <span class="step-label">Fungicide</span>
+          </div>
+          <div class="progress-line" id="line3"></div>
+          <div class="progress-step" data-step="4">
+            <div class="step-circle">4</div>
+            <span class="step-label">Symptoms</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Location and Contact -->
+        <div class="form-step active" id="step1">
+          <h2 class="form-step-title"><i class="fa-solid fa-location-dot"></i> Location and Contact</h2>
+
+          <div class="form-group">
+            <label>Farm Location <span class="required">*</span></label>
+            <input type="text" id="farmLocation" class="form-input" placeholder="e.g. Punjab, India" />
+          </div>
+          <div class="form-group">
+            <label>Farmer Name <span class="required">*</span></label>
+            <input type="text" id="farmerName" class="form-input" placeholder="e.g. John Smith" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="emailAddr" class="form-input" placeholder="e.g. john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Preferred Language</label>
+            <select id="language" class="form-input">
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Urdu">Urdu</option>
+              <option value="Punjabi">Punjabi</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Bengali">Bengali</option>
+              <option value="Marathi">Marathi</option>
+            </select>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-primary" id="next1">Next <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Farm Details -->
+        <div class="form-step" id="step2" style="display:none">
+          <h2 class="form-step-title"><i class="fa-solid fa-tractor"></i> Farm Details</h2>
+
+          <div class="form-group">
+            <label>Main Crop <span class="required">*</span></label>
+            <select id="mainCrop" class="form-input">
+              <option value="">— Select crop —</option>
+              <option value="Tomato">Tomato</option>
+              <option value="Potato">Potato</option>
+              <option value="Pepper Bell">Pepper / Bell Pepper</option>
+              <option value="Apple">Apple</option>
+              <option value="Grape">Grape</option>
+              <option value="Corn">Corn / Maize</option>
+              <option value="Cherry">Cherry</option>
+              <option value="Peach">Peach</option>
+              <option value="Strawberry">Strawberry</option>
+              <option value="Soybean">Soybean</option>
+              <option value="Squash">Squash</option>
+              <option value="Orange">Orange</option>
+              <option value="Raspberry">Raspberry</option>
+              <option value="Blueberry">Blueberry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Planting Date</label>
+            <input type="date" id="plantingDate" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Farm Size</label>
+            <input type="text" id="farmSize" class="form-input" placeholder="e.g. 2 acres / 0.8 hectares" />
+          </div>
+          <div class="form-group">
+            <label>Growth Stage</label>
+            <select id="growthStage" class="form-input">
+              <option value="">— Select stage —</option>
+              <option value="Seedling">Seedling</option>
+              <option value="Vegetative">Vegetative</option>
+              <option value="Flowering">Flowering</option>
+              <option value="Fruiting">Fruiting</option>
+              <option value="Maturity">Maturity</option>
+            </select>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-outline" id="back2"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="next2">Next <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Fungicide -->
+        <div class="form-step" id="step3" style="display:none">
+          <h2 class="form-step-title"><i class="fa-solid fa-spray-can-sparkles"></i> Fungicide Protection Status</h2>
+
+          <div class="form-group">
+            <label>Have you applied fungicide?</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="fungicide" value="Yes, used" id="fungYes" />
+                <span class="radio-label"><i class="fa-solid fa-check"></i> Yes, used</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="fungicide" value="No, not used" id="fungNo" />
+                <span class="radio-label"><i class="fa-solid fa-xmark"></i> No, not used</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group" id="fungicideProductGroup" style="display:none">
+            <label>Product Name (optional)</label>
+            <input type="text" id="fungicideProduct" class="form-input" placeholder="e.g. Copper hydroxide, Mancozeb" />
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-outline" id="back3"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" id="next3">Next <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Symptoms -->
+        <div class="form-step" id="step4" style="display:none">
+          <h2 class="form-step-title"><i class="fa-solid fa-clipboard-list"></i> Additional Information</h2>
+
+          <div class="form-group">
+            <label>Observed Symptoms</label>
+            <div class="checkbox-group">
+              <label class="check-option">
+                <input type="checkbox" class="symptom-check" value="Leaf Spots" />
+                <span class="check-label"><i class="fa-solid fa-circle-dot"></i> Leaf Spots</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" class="symptom-check" value="Yellowing" />
+                <span class="check-label"><i class="fa-solid fa-leaf"></i> Yellowing</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" class="symptom-check" value="Wilting" />
+                <span class="check-label"><i class="fa-solid fa-droplet-slash"></i> Wilting</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" class="symptom-check" value="Discoloration" />
+                <span class="check-label"><i class="fa-solid fa-palette"></i> Discoloration</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Additional Description</label>
+            <textarea id="additionalDesc" class="form-input" rows="3" placeholder="Describe any other observations about the crop or disease..."></textarea>
+          </div>
+
+          <!-- Upload Section -->
+          <div class="form-group">
+            <label>Upload Leaf Image for AI Analysis</label>
+            <div class="report-upload" id="reportUpload">
+              <input type="file" id="reportFileInput" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden />
+              <div class="report-upload-idle" id="reportUploadIdle">
+                <i class="fa-solid fa-cloud-arrow-up report-upload-icon"></i>
+                <p>Drop leaf image here or <strong>browse</strong></p>
+                <span class="upload-hint">JPG, PNG, WebP · Max 10 MB</span>
+              </div>
+              <div class="report-upload-preview" id="reportUploadPreview" style="display:none">
+                <img id="reportPreviewImg" src="" alt="Preview" />
+                <button class="btn btn-ghost btn-sm" id="reportRemoveBtn">
+                  <i class="fa-solid fa-xmark"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-outline" id="back4"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary btn-large btn-generate" id="generateReportBtn">
+              <i class="fa-solid fa-file-pdf"></i> Generate Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading overlay -->
+        <div class="report-loading" id="reportLoading" style="display:none">
+          <div class="report-loading-inner">
+            <div class="report-spinner"><i class="fa-solid fa-leaf"></i></div>
+            <p id="reportLoadingText">Generating your report...</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Info Panel -->
+      <div class="report-info-panel">
+        <div class="info-panel-card">
+          <h3 class="info-panel-title"><i class="fa-solid fa-circle-info"></i> What You'll Get</h3>
+          <ul class="info-features">
+            <li><i class="fa-solid fa-leaf"></i> <span>Correctly identified plant name</span></li>
+            <li><i class="fa-solid fa-virus"></i> <span>Disease name and description</span></li>
+            <li><i class="fa-solid fa-gauge"></i> <span>Disease risk assessment (Low/Moderate/High)</span></li>
+            <li><i class="fa-solid fa-percent"></i> <span>Infected area percentage</span></li>
+            <li><i class="fa-solid fa-eye"></i> <span>Grad-CAM AI explainability visualization</span></li>
+            <li><i class="fa-solid fa-shield"></i> <span>Treatment &amp; prevention recommendations</span></li>
+            <li><i class="fa-solid fa-file-pdf"></i> <span>Downloadable professional PDF report</span></li>
+            <li><i class="fa-solid fa-database"></i> <span>Saved to your diagnosis history</span></li>
+          </ul>
+        </div>
+
+        <div class="info-panel-card info-panel-note">
+          <h3 class="info-panel-title"><i class="fa-solid fa-lightbulb"></i> How It Works</h3>
+          <ol class="info-steps">
+            <li>Complete the 4-step form with your farm details.</li>
+            <li>Upload a clear photograph of the affected leaf.</li>
+            <li>Click <strong>Generate Report</strong> to run AI analysis.</li>
+            <li>Download your professional PDF assessment report.</li>
+          </ol>
+        </div>
+
+        <div class="info-panel-card info-panel-disclaimer">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <p>This tool uses AI image analysis. Results are indicative, not a confirmed field diagnosis. Always consult a certified agronomist for critical decisions.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+/* ═══════════════════════════════════════════════════════════════
+   LeafTrack-SG – Report Page Styles
+   Extends main.css without modifying it.
+   ═══════════════════════════════════════════════════════════════ */
+
+.report-main { padding: var(--space-2xl) 0 var(--space-4xl); }
+
+.report-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ── Progress Bar ────────────────────────────────────────────── */
+.progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-lg) 0;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.step-circle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+.step-circle.active {
+  background: var(--forest);
+  color: var(--white);
+  border-color: var(--forest);
+  box-shadow: 0 2px 8px rgba(21,61,43,.25);
+}
+.step-circle.completed {
+  background: var(--sage);
+  color: var(--white);
+}
+.step-label {
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.progress-step.active .step-label { color: var(--forest); font-weight: 600; }
+.progress-line {
+  width: 50px; height: 2px;
+  background: var(--gray-200);
+  transition: background var(--transition);
+}
+.progress-line.active { background: var(--forest); }
+
+/* ── Form Panel ─────────────────────────────────────────────── */
+.report-form-panel {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-200);
+  position: relative;
+  min-height: 500px;
+}
+.form-step { animation: fadeInStep 0.3s ease; }
+@keyframes fadeInStep {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.form-step-title {
+  font-size: 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.form-group { margin-bottom: var(--space-lg); }
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+.required { color: #C62828; }
+.form-input {
+  width: 100%;
+  padding: 0.7rem var(--space-md);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color var(--transition);
+  background: var(--cream);
+  color: var(--gray-900);
+  box-sizing: border-box;
+}
+.form-input:focus { border-color: var(--forest); background: var(--white); }
+textarea.form-input { resize: vertical; }
+select.form-input { cursor: pointer; }
+
+/* ── Radio Group ─────────────────────────────────────────────── */
+.radio-group { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.radio-option { cursor: pointer; }
+.radio-option input { display: none; }
+.radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  color: var(--gray-700);
+  transition: all var(--transition);
+  background: var(--cream);
+}
+.radio-option input:checked + .radio-label {
+  border-color: var(--forest);
+  background: rgba(21,61,43,.07);
+  color: var(--forest);
+  font-weight: 600;
+}
+.radio-label i { font-size: 0.8rem; }
+
+/* ── Checkbox Group ──────────────────────────────────────────── */
+.checkbox-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+.check-option { cursor: pointer; }
+.check-option input { display: none; }
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem var(--space-md);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--gray-700);
+  transition: all var(--transition);
+  background: var(--cream);
+}
+.check-option input:checked + .check-label {
+  border-color: var(--forest);
+  background: rgba(21,61,43,.07);
+  color: var(--forest);
+  font-weight: 600;
+}
+.check-label i { font-size: 0.85rem; color: var(--olive); }
+
+/* ── Form Navigation ────────────────────────────────────────── */
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--gray-100);
+}
+.btn-generate {
+  width: 100%;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--forest), #1e5240);
+  border: none;
+}
+
+/* ── Upload Area ────────────────────────────────────────────── */
+.report-upload {
+  border: 2px dashed rgba(168,191,163,.6);
+  border-radius: var(--radius-lg);
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.report-upload:hover { border-color: var(--forest); background: rgba(21,61,43,.02); }
+.report-upload-idle {
+  text-align: center;
+  padding: var(--space-lg);
+}
+.report-upload-icon {
+  font-size: 2.5rem;
+  color: var(--sage);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+.report-upload-idle p { font-size: 0.9rem; color: var(--gray-700); margin-bottom: 4px; }
+.upload-hint { font-size: 0.78rem; color: var(--gray-400); }
+.report-upload-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+.report-upload-preview img {
+  max-height: 140px;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+/* ── Info Panel ─────────────────────────────────────────────── */
+.report-info-panel {
+  position: sticky;
+  top: calc(var(--nav-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.info-panel-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+.info-panel-title {
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.info-features { display: flex; flex-direction: column; gap: var(--space-sm); }
+.info-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--gray-700);
+}
+.info-features i { color: var(--olive); margin-top: 2px; font-size: 0.85rem; }
+
+.info-steps { display: flex; flex-direction: column; gap: var(--space-sm); padding-left: 0; list-style: none; }
+.info-steps li {
+  font-size: 0.85rem;
+  color: var(--gray-700);
+  padding-left: 1.5rem;
+  position: relative;
+}
+.info-steps li::before {
+  content: counter(step);
+  counter-increment: step;
+  position: absolute;
+  left: 0; top: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.info-steps { counter-reset: step; }
+
+.info-panel-disclaimer {
+  background: rgba(230,81,0,.06);
+  border: 1px solid rgba(230,81,0,.2);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.info-panel-disclaimer i { color: #E65100; font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.info-panel-disclaimer p { font-size: 0.8rem; color: #BF360C; line-height: 1.5; }
+
+/* ── Loading Overlay ────────────────────────────────────────── */
+.report-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.95);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.report-loading-inner { text-align: center; }
+.report-spinner {
+  width: 64px; height: 64px;
+  background: rgba(21,61,43,.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--forest);
+  margin: 0 auto var(--space-md);
+  animation: spinPulse 1.5s ease-in-out infinite;
+}
+@keyframes spinPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.1); opacity: 0.6; }
+}
+#reportLoadingText { font-size: 0.95rem; color: var(--forest); font-weight: 500; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .report-layout { grid-template-columns: 1fr; }
+  .report-info-panel { position: static; }
+  .checkbox-group { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .progress-line { width: 25px; }
+  .step-label { font-size: 0.7rem; }
+}
