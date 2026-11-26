@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LeafTrack-SG
 ## AI-Based Crop Disease Detection, Infected Area Segmentation & Severity Assessment System
 
@@ -233,3 +234,6 @@ LeafTrack-SG/
 
 LeafTrack-SG is an AI-based decision-support tool for educational and research purposes.
 Always consult a certified agronomist for critical crop management decisions.
+=======
+# Leaftrach-sg
+>>>>>>> 9232b608a5a0a8c27f46affe0d90916b4dbcf9b5
