@@ -196,21 +196,5 @@ except Exception:
 app = create_app()
 
 if __name__ == "__main__":
-    print("""
-╔══════════════════════════════════════════════════════════════════╗
-║                    LeafTrack-SG                                  ║
-║        AI Crop Disease Detection System                          ║
-╠══════════════════════════════════════════════════════════════════╣
-║                                                                  ║
-║  Server:  http://localhost:5000                                  ║
-║  Login:   http://localhost:5000/login                            ║
-║                                                                  ║
-║  All pages require login.                                        ║
-║  New users → /signup                                             ║
-╚══════════════════════════════════════════════════════════════════╝
-""")
-    app.run(
-        host=config.HOST,
-        port=config.PORT,
-        debug=config.DEBUG,
-    )
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
