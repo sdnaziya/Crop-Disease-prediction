@@ -9,6 +9,10 @@ from functools import wraps
 # Ensure project root is in Python path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# Auto-download models from Google Drive if running on cloud
+from download_models import download_models
+download_models()
+
 from flask import Flask, render_template, send_from_directory, redirect, url_for, session, request, jsonify
 from flask_cors import CORS
 
